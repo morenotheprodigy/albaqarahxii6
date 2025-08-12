@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Al-Baqarah 2:155-156 — Interaktif (Minimalis Islami)</title>
+  <style>
+    :root{
+      --bg:#fbfbfb; --card:#ffffff; --accent:#0b5a3a; --muted:#6b6b6b; --tajwid-mad:#fce8b2; --tajwid-ghunnah:#ffd6d6; --tajwid-idgham:#d6f5e1; --tajwid-ikhfa:#e6e6ff;
+      --radius:14px; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Helvetica Neue', Arial;
+    }
+    body{background:var(--bg); color:#0b2f1a; margin:0; padding:28px; display:flex; justify-content:center;}
+    .container{width:980px; max-width:96%;}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#137a4f);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px}
+    h1{margin:0;font-size:18px}
+    p.lead{margin:0;color:var(--muted);font-size:13px}
+    .card{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:0 6px 18px rgba(11,90,58,0.06);}
+
+    .ayah-arab{font-family: 'UthmanicHafs', 'Scheherazade New', 'Amiri', serif; font-size:34px; line-height:1.8; text-align:right}
+    .words{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+    .word{padding:6px 8px;border-radius:9px;cursor:pointer; user-select:none}
+
+    .latin, .trans{id: } .latin{margin-top:12px;color:var(--muted);font-weight:600}
+    .translations{display:flex;gap:12px;margin-top:14px}
+    .translation{flex:1;padding:12px;border-radius:10px;background:linear-gradient(180deg,#ffffff, #fcfff9);font-size:14px}
+    .controls{display:flex;gap:8px;align-items:center;margin-top:12px}
+    .btn{background:var(--accent);color:white;padding:8px 10px;border-radius:10px;border:0;cursor:pointer}
+    .btn.ghost{background:transparent;color:var(--accent);border:1px solid rgba(11,90,58,0.12)}
+
+    .legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .legend span{padding:6px 8px;border-radius:8px;font-size:13px}
+    .tajwid-mad{background:var(--tajwid-mad)}
+    .tajwid-ghunnah{background:var(--tajwid-ghunnah)}
+    .tajwid-idgham{background:var(--tajwid-idgham)}
+    .tajwid-ikhfa{background:var(--tajwid-ikhfa)}
+
+    .popup{position:fixed;display:none;z-index:40;background:white;border-radius:10px;padding:10px;border:1px solid rgba(0,0,0,0.06);box-shadow:0 8px 30px rgba(0,0,0,0.08);max-width:320px}
+    .lang-toggle{margin-left:auto;display:flex;gap:6px}
+    .quiz{margin-top:14px}
+    .bookmark{margin-left:8px}
+
+    footer{margin-top:14px;color:var(--muted);font-size:13px}
+
+    /* small screens */
+    @media(max-width:640px){.ayah-arab{font-size:26px}.translations{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">QS</div>
+      <div>
+        <h1>Al‑Baqarah 2:155‑156 — Interaktif</h1>
+        <p class="lead">Minimalis, bilingual (ID/EN). Klik kata untuk arti per‑kata & tajwid. Audio: link publik (lihat catatan).</p>
+      </div>
+      <div class="lang-toggle">
+        <select id="uiLang" title="UI language">
+          <option value="id">Bahasa Indonesia</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+    </header>
+
+    <div class="card" id="mainCard">
+      <div style="display:flex;gap:12px;align-items:flex-start">
+        <div style="flex:1">
+          <div class="ayah-arab" id="ayahArea">
+            <!-- Word elements will be injected here -->
+          </div>
+
+          <div class="latin" id="latinArea"></div>
+
+          <div class="controls">
+            <button class="btn" id="playBtn">Play</button>
+            <button class="btn ghost" id="pauseBtn">Pause</button>
+            <label style="display:flex;align-items:center;gap:6px;margin-left:6px"><input type="checkbox" id="autoSync"> Auto‑sync (approx.)</label>
+            <button class="btn ghost bookmark" id="bookmarkBtn">Bookmark</button>
+            <div style="margin-left:auto;color:var(--muted);font-size:13px">Tema: Minimalis Terang</div>
+          </div>
+
+          <div class="legend">
+            <span class="tajwid-mad">Mad (panjang)</span>
+            <span class="tajwid-ghunnah">Ghunnah (nafasi)</span>
+            <span class="tajwid-idgham">Idgham</span>
+            <span class="tajwid-ikhfa">Ikhfa</span>
+          </div>
+
+        </div>
+
+        <aside style="width:340px">
+          <div class="translation">
+            <strong id="titleId">Terjemah (Kemenag)</strong>
+            <div id="fullId" style="margin-top:8px;font-size:14px;color:#213e2a"></div>
+          </div>
+
+          <div class="translation" style="margin-top:10px">
+            <strong id="titleEn">English (Pickthall)</strong>
+            <div id="fullEn" style="margin-top:8px;font-size:14px;color:#213e2a"></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="quiz card" style="margin-top:12px;background:transparent;padding:12px;box-shadow:none">
+        <strong>Mini Quiz</strong>
+        <p style="margin:8px 0">Klik tombol untuk mulai kuis cepat (1 soal).</p>
+        <button class="btn" id="startQuiz">Mulai Quiz</button>
+        <div id="quizArea" style="margin-top:8px"></div>
+      </div>
+
+    </div>
+
+    <footer>
+      <small>Catatan: Audio tidak otomatis tersinkron tanpa timestamps kata. Saya menyertakan fungsi auto‑sync yang menggunakan pembagian rata durasi audio untuk tiap kata — ini bersifat pendekatan. Untuk sinkronisasi tepat, siapkan file timestamps (JSON) dan replace variable <code>wordTimings</code> di kode. Jika kamu punya URL audio publik, kirimkan; saya akan masukkan. Juga, peta tajwid default bersifat contoh — silakan koreksi tajwid tiap kata di bagian data pada kode.</small>
+    </footer>
+
+    <div class="popup" id="popup"></div>
+  </div>
+
+<script>
+  /***********************************************************
+   * Data utama: arabWords = array of {id, arab, translit, meaning_id, meaning_en, tajwid}
+   * - tajwid can be: '', 'mad','ghunnah','idgham','ikhfa'
+   * - Adjust this data to fix tajwid mapping or translations.
+   ***********************************************************/
+  const arabWords = [
+    // Ayah 2:155
+    {id:1, arab:'وَلَنَبْلُوَنَّكُم', translit:'wa la nabluwannakum', meaning_id:'Dan sungguh Kami akan menguji kamu', meaning_en:'And We will certainly try you', tajwid:''},
+    {id:2, arab:'بِشَيْءٍ', translit:'bi-syai\\'in', meaning_id:'dengan sesuatu', meaning_en:'with something', tajwid:''},
+    {id:3, arab:'مِّنَ', translit:'mina', meaning_id:'dari', meaning_en:'of', tajwid:''},
+    {id:4, arab:'الْخَوْفِ', translit:'al-khawfi', meaning_id:'ketakutan', meaning_en:'fear', tajwid:''},
+    {id:5, arab:'وَالْجُوعِ', translit:'wal-ju\\'i', meaning_id:'dan kelaparan', meaning_en:'and hunger', tajwid:''},
+    {id:6, arab:'وَنَقْصٍ', translit:'wa naqshin', meaning_id:'dan kekurangan', meaning_en:'and loss', tajwid:''},
+    {id:7, arab:'مِّنَ', translit:'mina', meaning_id:'dari', meaning_en:'of', tajwid:''},
+    {id:8, arab:'الْأَمْوَالِ', translit:'al-amwali', meaning_id:'harta', meaning_en:'wealth', tajwid:''},
+    {id:9, arab:'وَالْأَنفُسِ', translit:'wal-anfusi', meaning_id:'jiwa', meaning_en:'lives', tajwid:''},
+    {id:10, arab:'وَالثَّمَرَاتِ', translit:'wa tsamarati', meaning_id:'dan buah-buahan', meaning_en:'and fruits', tajwid:''},
+    {id:11, arab:'ۗ', translit:'', meaning_id:'', meaning_en:'', tajwid:''},
+    {id:12, arab:'وَبَشِّرِ', translit:'wa bashshiri', meaning_id:'dan berilah kabar gembira', meaning_en:'but give glad tidings to', tajwid:'mad'},
+    {id:13, arab:'الصَّابِرِينَ', translit:'as-shabiriin', meaning_id:'orang-orang yang sabar', meaning_en:'the patient', tajwid:'ghunnah'},
+    // Ayah 2:156
+    {id:14, arab:'الَّذِينَ', translit:'alladziina', meaning_id:'(yaitu) orang-orang yang', meaning_en:'Who', tajwid:''},
+    {id:15, arab:'إِذَا', translit:'idzaa', meaning_id:'apabila', meaning_en:'when', tajwid:''},
+    {id:16, arab:'أَصَابَتْهُمْ', translit:'ashabat-hum', meaning_id:'menimpa mereka', meaning_en:'a misfortune befalls them', tajwid:''},
+    {id:17, arab:'مُصِيبَةٌ', translit:'musiibatun', meaning_id:'musibah', meaning_en:'a misfortune', tajwid:''},
+    {id:18, arab:'قَالُوا', translit:'qaluu', meaning_id:'mereka berkata', meaning_en:'they say', tajwid:''},
+    {id:19, arab:'إِنَّا', translit:'innaa', meaning_id:'sesungguhnya kami', meaning_en:'Surely we', tajwid:''},
+    {id:20, arab:'لِلَّهِ', translit:'lillaa-hi', meaning_id:'milik Allah', meaning_en:'belong to Allah', tajwid:'mad'},
+    {id:21, arab:'وَإِنَّا', translit:'wa innaa', meaning_id:'dan sesungguhnya kami', meaning_en:'and surely we', tajwid:''},
+    {id:22, arab:'إِلَيْهِ', translit:'ilaihi', meaning_id:'kepada-Nya', meaning_en:'to Him', tajwid:'idgham'},
+    {id:23, arab:'رَاجِعُونَ', translit:'raaji\\'uuna', meaning_id:'kembali', meaning_en:'returning', tajwid:'ghunnah'},
+  ];
+
+  // Full translations (sentences)
+  const fullId = "Dan sungguh akan Kami uji kamu dengan sedikit (atau: beberapa) ketakutan, kelaparan, kehilangan harta, jiwa, dan buah-buahan. Dan berikanlah kabar gembira kepada orang‑orang yang sabar. (2:155) \\n\\nYaitu orang‑orang yang apabila ditimpa musibah, mereka mengucapkan: 'Inna lillahi wa inna ilaihi raji'un.' (2:156)";
+  const fullEn = "And We will certainly try you with something of fear and hunger, and loss of wealth, lives and crops; but give glad tidings to the patient. \\n\\nWho, when a misfortune befalls them, say: Surely to Allah we belong and to Him shall we return.";
+
+  // AUDIO: user-provided public audio URL (Al-Baqarah 2:155-156)
+  const audioUrl = 'https://albaqarah155156.edgeone.app/Surat%20Al%20Baqarah%20ayat%20155-156%20%20Murottal%20Quran.mp3'; // user-provided public audio URL (Al-Baqarah 2:155-156)
+
+  /*******************
+   * Build interface
+   *******************/
+  const ayahArea = document.getElementById('ayahArea');
+  const latinArea = document.getElementById('latinArea');
+  const popup = document.getElementById('popup');
+  const fullIdEl = document.getElementById('fullId');
+  const fullEnEl = document.getElementById('fullEn');
+  const playBtn = document.getElementById('playBtn');
+  const pauseBtn = document.getElementById('pauseBtn');
+  const autoSync = document.getElementById('autoSync');
+  const bookmarkBtn = document.getElementById('bookmarkBtn');
+
+  fullIdEl.textContent = fullId;
+  fullEnEl.textContent = fullEn;
+
+  function renderWords(){
+    ayahArea.innerHTML = '';
+    latinArea.innerHTML = '';
+    arabWords.forEach(w=>{
+      const span = document.createElement('span');
+      span.className = 'word';
+      span.innerText = w.arab;
+      span.dataset.id = w.id;
+      span.dataset.tajwid = w.tajwid || '';
+      if(w.tajwid==='mad') span.classList.add('tajwid-mad');
+      if(w.tajwid==='ghunnah') span.classList.add('tajwid-ghunnah');
+      if(w.tajwid==='idgham') span.classList.add('tajwid-idgham');
+      if(w.tajwid==='ikhfa') span.classList.add('tajwid-ikhfa');
+      span.addEventListener('click', (ev)=>showPopup(ev, w));
+      ayahArea.appendChild(span);
+
+      const lt = document.createElement('div');
+      lt.style.display='inline-block'; lt.style.margin='6px'; lt.style.color='var(--muted)'; lt.style.fontSize='13px';
+      lt.innerText = w.translit;
+      latinArea.appendChild(lt);
+    });
+  }
+  renderWords();
+
+  // Popup on click: show translit, meanings, tajwid explanation
+  function showPopup(ev, w){
+    const rect = ev.target.getBoundingClientRect();
+    popup.style.display = 'block';
+    popup.style.left = (rect.left + window.scrollX - 20) + 'px';
+    popup.style.top = (rect.bottom + window.scrollY + 8) + 'px';
+    popup.innerHTML = `<strong style="display:block;margin-bottom:6px">${w.arab}</strong>
+      <div><em>Translit</em>: ${w.translit}</div>
+      <div><em>Indonesia</em>: ${w.meaning_id}</div>
+      <div><em>English</em>: ${w.meaning_en}</div>
+      <hr style="margin:8px 0">
+      <div><strong>Tajwid</strong>: ${w.tajwid || '—'}</div>
+      <div style="margin-top:6px;font-size:13px;color:var(--muted)">Kamu bisa mengedit data kata di kode untuk memperbaiki label tajwid.</div>`;
+  }
+  window.addEventListener('click', (e)=>{ if(!popup.contains(e.target) && !e.target.classList.contains('word')) popup.style.display='none'; })
+
+  // Audio player (HTMLAudioElement)
+  const audio = new Audio(audioUrl);
+  let autoInterval = null;
+
+  playBtn.addEventListener('click', ()=>{
+    audio.play();
+    if(autoSync.checked) startAutoSync();
+  });
+  pauseBtn.addEventListener('click', ()=>{
+    audio.pause(); stopAutoSync();
+  });
+
+  // Auto sync (approx): split audio duration evenly across words
+  function startAutoSync(){
+    stopAutoSync();
+    audio.addEventListener('loadedmetadata', ()=>{
+      const dur = audio.duration || 0;
+      const words = document.querySelectorAll('.word');
+      if(dur>0 && words.length>0){
+        const chunk = dur / words.length;
+        autoInterval = setInterval(()=>{
+          const t = audio.currentTime;
+          const idx = Math.min(words.length-1, Math.floor(t/chunk));
+          words.forEach((el,i)=>el.style.outline='');
+          const el = words[idx]; if(el) el.style.outline='3px solid rgba(11,90,58,0.12)';
+        },150);
+      }
+    }, {once:true});
+  }
+  function stopAutoSync(){ if(autoInterval) clearInterval(autoInterval); autoInterval=null; }
+
+  // Bookmarks: store ids in localStorage
+  bookmarkBtn.addEventListener('click', ()=>{
+    const saved = JSON.parse(localStorage.getItem('bookmarks')||'[]');
+    // simple bookmark of this ayah (ids)
+    if(!saved.includes(2)){ saved.push(2); localStorage.setItem('bookmarks', JSON.stringify(saved)); alert('Tersimpan: QS Al-Baqarah 2:155-156 (bookmark local)'); }
+    else { alert('Sudah dibookmark'); }
+  });
+
+  // Simple quiz: ask meaning of a random highlighted tajwid word
+  document.getElementById('startQuiz').addEventListener('click', ()=>{
+    const choices = arabWords.filter(w=>w.meaning_en).slice();
+    const q = choices[Math.floor(Math.random()*choices.length)];
+    const correct = q.meaning_id;
+    const wrongs = [];
+    while(wrongs.length<3){ const c = choices[Math.floor(Math.random()*choices.length)]; if(c.id!==q.id && !wrongs.includes(c)) wrongs.push(c); }
+    const options = [q,...wrongs].sort(()=>Math.random()-0.5);
+    const qa = document.getElementById('quizArea');
+    qa.innerHTML = `<div style="margin-top:6px"><strong>Pertanyaan:</strong> Apa arti kata <em>${q.arab}</em> dalam bahasa Indonesia?</div>`;
+    options.forEach(opt=>{
+      const b = document.createElement('button'); b.className='btn ghost'; b.style.margin='6px 6px 6px 0'; b.textContent = opt.meaning_id; b.addEventListener('click', ()=>{
+        if(opt.id===q.id) qa.innerHTML = '<div style="color:green;margin-top:8px">Benar! ✅</div>';
+        else qa.innerHTML = `<div style="color:red;margin-top:8px">Salah — jawaban benar: ${correct}</div>`;
+      }); qa.appendChild(b);
+    });
+  });
+
+  // UI language switch
+  document.getElementById('uiLang').addEventListener('change', (e)=>{
+    const v=e.target.value; if(v==='en'){
+      document.getElementById('titleId').innerText='Translation (Kemenag)';
+      document.getElementById('titleEn').innerText='English (Pickthall)';
+      document.querySelector('h1').innerText='Al‑Baqarah 2:155‑156 — Interactive';
+      document.querySelector('.lead').innerText='Minimal, bilingual (ID/EN). Click a word to see meaning & tajwid. Audio: public link (see notes).';
+      document.querySelector('#startQuiz').innerText='Start Quiz';
+      document.getElementById('playBtn').innerText='Play';
+      document.getElementById('pauseBtn').innerText='Pause';
+    } else {
+      document.getElementById('titleId').innerText='Terjemah (Kemenag)';
+      document.getElementById('titleEn').innerText='English (Pickthall)';
+      document.querySelector('h1').innerText='Al‑Baqarah 2:155‑156 — Interaktif';
+      document.querySelector('.lead').innerText='Minimalis, bilingual (ID/EN). Klik kata untuk arti per‑kata & tajwid. Audio: link publik (lihat catatan).';
+      document.getElementById('startQuiz').innerText='Mulai Quiz';
+      document.getElementById('playBtn').innerText='Play';
+      document.getElementById('pauseBtn').innerText='Pause';
+    }
+  });
+
+  // Accessibility: keyboard navigation for words
+  document.addEventListener('keydown', (e)=>{
+    if(e.key==='Escape') popup.style.display='none';
+  });
+
+  // End of script
+</script>
+</body>
+</html>
